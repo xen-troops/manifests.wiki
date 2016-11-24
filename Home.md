@@ -22,3 +22,8 @@ You could download and build the stuff with following steps:
     bitbake core-image-minimal
 
 Steps to get the board running with built binaries will be provided soon.
+
+sudo tar -xf $WORK/tmp/deploy/images/salvator-x-xen-dom0/core-image-minimal-salvator-x-xen-dom0.tar.bz2 -C /media/<sdcard_path>
+sudo cp $WORK/tmp/deploy/images/salvator-x-xen-dom0/xen-salvator-x-xen-dom0.uImage /media/<sdcard_path>/boot/xen-uImage
+sudo cp $WORK/tmp/deploy/images/salvator-x-xen-dom0/Image-r8a7795-salvator-x-dom0.dtb /media/aanisov/<sdcard_path>/boot/r8a7795-salvator-x-dom0.dtb
+
