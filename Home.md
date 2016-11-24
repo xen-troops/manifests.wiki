@@ -33,7 +33,7 @@ Build the stuff:
 
 Put binaries on your sdcard with one linux partition with ext3 fs:
 
-    export BINARIES=$WORK/tmp/deploy/images/salvator-x-xen-dom0
+    export BINARIES=$WORK/build/tmp/deploy/images/salvator-x-xen-dom0
     export SDCARD=/media/<user>/<UUID>
     sudo tar -xf $BINARIES/core-image-minimal-salvator-x-xen-dom0.tar.bz2 -C $SDCARD
     sudo cp $BINARIES/xen-salvator-x-xen-dom0.uImage $SDCARD/xen-uImage
