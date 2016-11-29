@@ -22,6 +22,22 @@ Strange step for the meta-renesas layer:
     unset PATCH_DIR
     cd -
 
+Download evaluation version of proprietary graphics and multimedia drivers from Renesas.
+To download Multimedia and Graphics library, please use the following link:
+https://www.renesas.com/en-us/software/D6000290.html
+To download related Linux drivers, please use the following link:
+https://www.renesas.com/en-us/media/secret/solutions/automotive/rcar-demoboard/R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-20160906.zip
+
+    mkdir $WORK/proprietary
+    #unzip archives above to $WORK/proprietary
+
+Populate meta-renesas with proprietary software packages. (OPTIONAL)
+
+    export PKGS_DIR=$WORK/proprietary
+    cd $WORK/meta-renesas
+    sh meta-rcar-gen3/docs/sample/copyscript/copy_evaproprietary_softwares.sh -f $PKGS_DIR
+    unset PKGS_DIR
+
 Setup build environment:
 
     source poky/oe-init-build-env
