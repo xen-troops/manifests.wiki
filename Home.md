@@ -63,5 +63,4 @@ Put binaries on your sdcard with one linux partition with ext3 fs:
     sudo cp $BINARIES/xen-salvator-x-xen-dom0.uImage $SDCARD/boot/xen-uImage
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
 
-    sudo 
 
