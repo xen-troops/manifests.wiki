@@ -63,4 +63,32 @@ Put binaries on your sdcard with one linux partition with ext3 fs:
     sudo cp $BINARIES/xen-salvator-x-xen-dom0.uImage $SDCARD/boot/xen-uImage
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
 
+Update your bootloaders:
+
+1. Disconnect a Salvator-X board from power supply
+2. Set boot mode and flash to “QSPI Flash” as described in a document “Salvator_MiniMonitor_Manual_Rev0.03_e.pdf” section 3.1.
+3. Poweron the board and see minimonitor prompt in a serial console
+4. Issue a command no. 18 described in a document “Salvator_MiniMonitor_Manual_Rev0.03_e.pdf” section 4.1
+5. Follow minimonitor instructions with following actions:
+
+    * Select 3 as a flash memory
+    * Set switches as minimonitor asks
+    * \* Input a “Top” address of a desired to be reflashed program.
+
+        \* Program’s “Top”, “Flash save” and correspondent binary file name are described in a document “RENESAS_RCH3M3_YoctoStartupGuide_UME_v2.11.0.pdf” section 4.1.
+    * \* Input a “Flash save” address of a desired to be reflashed program.
+    * Send a desired program \* file from yocto $WORK/build/tmp/deploy/images/salvator-x-xen-dom0 folder.
+
+    F.e. using minicom: 
+
+        * Ctrl-A S
+        * Select ascii
+        * Browse to the folder (double space key pressing goes folder down)
+        * Select and send a desired program file
+        * Press Y to flash a desired program
+6. Iterate steps 4 and 5 to flash all (or needed only) binaries described in the document “RENESAS_RCH3M3_YoctoStartupGuide_UME_v2.11.0.pdf” section 4.1.
+7. Power off the board.
+8. Set boot mode and flash to “HyperFlash 80 MHz” as described in the document “Salvator_MiniMonitor_Manual_Rev0.03_e.pdf” section 3.1.
+9. Power on the board.
+
 
