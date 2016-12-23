@@ -12,6 +12,8 @@ Download yocto layers:
     cd <your-folder>
     repo init -u git@github.com:xen-troops/manifests.git -b 2017
     repo sync
+
+Right now meta-demo 2017 branch is not functional 
     
 Strange step for the meta-renesas layer:
 
@@ -28,7 +30,6 @@ Download evaluation version of proprietary graphics and multimedia drivers from 
 
 - To download related Linux drivers, please use the following [link](https://www.renesas.com/en-us/media/secret/solutions/automotive/rcar-demoboard/R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-20160906.zip)
 
-\
 
     mkdir $WORK/proprietary
     #unzip archives above to $WORK/proprietary
@@ -39,6 +40,7 @@ Populate meta-renesas with proprietary software packages. (OPTIONAL)
     cd $WORK/meta-renesas
     sh meta-rcar-gen3/docs/sample/copyscript/copy_evaproprietary_softwares.sh -f $PKGS_DIR
     unset PKGS_DIR
+    cd -
 
 Setup build environment:
 
