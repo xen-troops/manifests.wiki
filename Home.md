@@ -39,6 +39,7 @@ Populate meta-renesas with proprietary software packages. (OPTIONAL)
     cd $WORK/meta-renesas
     sh meta-rcar-gen3/docs/sample/copyscript/copy_evaproprietary_softwares.sh -f $PKGS_DIR
     unset PKGS_DIR
+    cd -
 
 Setup build environment:
 
