@@ -34,6 +34,8 @@ Download evaluation version of proprietary graphics and multimedia drivers from 
     mkdir $WORK/proprietary
     #unzip archives above to $WORK/proprietary
 
+\
+
 Populate meta-renesas with proprietary software packages. (OPTIONAL)
 
     export PKGS_DIR=$WORK/proprietary
