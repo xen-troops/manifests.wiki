@@ -50,6 +50,7 @@ Build the stuff:
 
     bitbake core-image-minimal
     OR
+    mv conf/local-wayland.conf conf/local.conf
     bitbake core-image-weston
 
 Put binaries on your sdcard with one linux partition with ext3 fs:
