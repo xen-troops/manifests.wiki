@@ -93,4 +93,10 @@ Update your bootloaders:
 8. Set boot mode and flash to “HyperFlash 80 MHz” as described in the document “Salvator_MiniMonitor_Manual_Rev0.03_e.pdf” section 3.1.
 9. Power on the board.
 
+P.S. Make sure that environment variable _bootargs_ is absent among other environment variables in U-Boot.
+If present, delete it!
+
+    setenv bootargs
+    saveenv 
+
 
