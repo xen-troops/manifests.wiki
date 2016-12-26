@@ -29,11 +29,11 @@ Use ifconfig to confirm your new settings.
 
 1.2. Setting up TFTP Server.
 
-1.2.1 Install following packages.
+Install following packages.
 
 sudo apt-get install xinetd tftpd tftp
 
-1.2.2 Create /etc/xinetd.d/tftp file and put this entry to it.
+Create /etc/xinetd.d/tftp file and put this entry to it.
 
     service tftp
     {
@@ -47,19 +47,17 @@ sudo apt-get install xinetd tftpd tftp
     disable         = no
     }
 
-1.2.3 Create a folder /tftpboot. The folder name should match whatever you gave in server_args.
+Create a folder /tftpboot. The folder name should match whatever you gave in server_args.
 
     sudo mkdir /tftpboot
     sudo chmod -R 777 /tftpboot
     sudo chown -R nobody /tftpboot
 
-1.2.4 Restart the xinetd service.
+Restart the xinetd service.
 
     sudo service xinetd restart
 
-1.3. Create symbolic links
-
-1.3.1. For usability create symbolic links to images that are needed to boot board.
+For usability create symbolic links to images that are needed to boot board.
 
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-salvator-x-xen-dom0.bin /tftpboot/Image
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xenpolicy-salvator-x-xen-dom0 /tftpboot/xenpolicy-4.8.0-rc
