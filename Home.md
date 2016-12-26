@@ -53,7 +53,7 @@ Build the stuff:
     mv conf/local-wayland.conf conf/local.conf
     bitbake core-image-weston
 
-Put binaries on your sdcard with one linux partition with ext3 fs:
+Put binaries on your sdcard with one linux partition with ext4 fs:
 
     export BINARIES=$WORK/build/tmp/deploy/images/salvator-x-xen-dom0
     export SDCARD=/media/<user>/<UUID>
