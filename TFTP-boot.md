@@ -6,7 +6,7 @@ To use TFTP boot feature for R-Car Gen3 based boards you have to setup both Host
 It is up to you what way you prefer to use for setting static IP on your Host machine.
 One of the possible ways is to modify _/etc/network/interfaces_ file.
 
-Open your _/etc/network/interfaces_ file for editing and put next lines to it.
+Open your _/etc/network/interfaces_ file for editing and put these lines to it.
 
     auto <interface>
     iface <interface> inet static
@@ -21,7 +21,7 @@ Restart your networking services to put your new settings into effect.
     sudo service networking restart
     sudo service resolvconf restart
 
-The next action might be needed for setting up interface.
+Next action might be needed for setting up interface.
 
     sudo ifup <interface>
 
@@ -65,7 +65,7 @@ For usability create symbolic links to images that are needed to boot board.
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xen-salvator-x-xen-dom0.uImage  /tftpboot/xen-uImage
 
 ## 2. Set up TFTP on Device side.
-On Device side the actions are pretty simple. Just set proper environment by adding next lines commands from the U-Boot command line. The _serverip_ should match whatever you set on Host side.
+On Device side the actions are pretty simple. Just set proper environment by adding next lines from the U-Boot command line. The _serverip_ should match whatever you set on Host side.
 
     setenv ipaddr 192.168.1.21
     setenv serverip 192.168.1.20
