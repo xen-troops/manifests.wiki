@@ -1,1 +1,0 @@
-1. Setting up TFTP on Host.
