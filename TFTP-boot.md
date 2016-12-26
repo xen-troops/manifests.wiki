@@ -2,7 +2,7 @@ To use TFTP boot feature for R-Car Gen3 based boards you have to setup both Host
 
 1. Set up TFTP on Host side.
 
-1.1 Set up the static IP.
+Set up the static IP.
 It is up to you what way you prefer to use for setting static IP on your Host machine.
 One of the possible ways is to modify /etc/network/interfaces file.
 
