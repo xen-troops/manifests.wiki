@@ -29,17 +29,18 @@ sudo ifup <interface>
 sudo apt-get install xinetd tftpd tftp
 
 1.2.2 Create /etc/xinetd.d/tftp file and put this entry to it.
-service tftp
-{
-protocol        = udp
-port            = 69
-socket_type     = dgram
-wait            = yes
-user            = nobody
-server          = /usr/sbin/in.tftpd
-server_args     = /tftpboot
-disable         = no
-}
+
+    service tftp
+    {
+    protocol        = udp
+    port            = 69
+    socket_type     = dgram
+    wait            = yes
+    user            = nobody
+    server          = /usr/sbin/in.tftpd
+    server_args     = /tftpboot
+    disable         = no
+    }
 
 1.2.3 Create a folder /tftpboot. The folder name should match whatever you gave in server_args.
 sudo mkdir /tftpboot
