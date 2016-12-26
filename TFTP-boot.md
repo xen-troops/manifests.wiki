@@ -1,6 +1,6 @@
 To use TFTP boot feature for R-Car Gen3 based boards you have to setup both Host and Device sides. 
 
-1. Set up TFTP on Host side.
+# 1. Set up TFTP on Host side.
 
 Set up the static IP.
 It is up to you what way you prefer to use for setting static IP on your Host machine.
@@ -31,7 +31,7 @@ Use ifconfig to confirm your new settings.
 
 Install following packages.
 
-sudo apt-get install xinetd tftpd tftp
+    sudo apt-get install xinetd tftpd tftp
 
 Create /etc/xinetd.d/tftp file and put this entry to it.
 
