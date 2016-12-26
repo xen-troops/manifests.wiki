@@ -6,7 +6,7 @@ Set up the static IP.
 It is up to you what way you prefer to use for setting static IP on your Host machine.
 One of the possible ways is to modify /etc/network/interfaces file.
 
-1.1.1 Open your /etc/network/interfaces file for editing and put next lines to it.
+Open your /etc/network/interfaces file for editing and put next lines to it.
 
     auto <interface>
     iface <interface> inet static
@@ -15,7 +15,7 @@ One of the possible ways is to modify /etc/network/interfaces file.
     gateway 192.168.1.254
     dns-nameservers 8.8.8.8 8.8.4.4
 
-1.1.2 Restart your networking services to put your new settings into effect.
+Restart your networking services to put your new settings into effect.
 
     sudo service network-manager restart
     sudo service networking restart
@@ -25,7 +25,7 @@ The next action might be needed for setting up interface.
 
     sudo ifup <interface>
 
-1.1.3 Use ifconfig to confirm your new settings.
+Use ifconfig to confirm your new settings.
 
 1.2. Setting up TFTP Server.
 
