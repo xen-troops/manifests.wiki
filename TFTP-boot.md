@@ -1,6 +1,6 @@
 To use TFTP boot for R-Car Gen3 based boards you have to setup both Host and Device sides. 
 
-1. Setting up TFTP on Host.
+1. Set up TFTP on Host side.
 1.1 Setting the static IP.
 It is up to you what way you prefer to use for setting static IP on your Host. One of the possible ways is to modify /etc/network/interfaces file.
 
@@ -48,10 +48,20 @@ sudo service xinetd restart
 
 1.3. Create symbolic links
 
-1.3.1. For usability create symbolic links to images that needed to boot board.
+1.3.1. For usability create symbolic links to images that are needed to boot board.
 sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-salvator-x-xen-dom0.bin /tftpboot/Image
 sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xenpolicy-salvator-x-xen-dom0 /tftpboot/xenpolicy-4.8.0-rc
 sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-r8a7795-salvator-x-dom0.dtb /tftpboot/r8a7795-salvator-x-dom0.dtb
 sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xen-salvator-x-xen-dom0.uImage  /tftpboot/xen-uImage
+
+2. Set up TFTP on Device side.
+On Device side the actions are pretty simple. Just set proper environment by adding next lines commands from the U-Boot command line.
+setenv bootcmd run bootcmd_xen_tftp
+setenv xen_load_tftp tftp 0x48080000 xen-uImage
+setenv xenpolicy_load_tftp tftp 0x7c000000 xenpolicy-4.8.0-rc
+setenv kernel_load_tftp tftp 0x7a000000 Image
+setenv dtb_load_tftp tftp 0x48000000 r8a7795-salvator-x-dom0.dtb
+setenv bootcmd_xen_tftp 'run xen_load_tftp; run dtb_load_tftp; run kernel_load_tftp; run xenpolicy_load_tftp; bootm 0x48080000 - 0x48000000'
+saveenv
 
 
