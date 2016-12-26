@@ -46,4 +46,12 @@ sudo chown -R nobody /tftpboot
 1.2.4 Restart the xinetd service.
 sudo service xinetd restart
 
+1.3. Create symbolic links
+
+1.3.1. For usability create symbolic links to images that needed to boot board.
+sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-salvator-x-xen-dom0.bin /tftpboot/Image
+sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xenpolicy-salvator-x-xen-dom0 /tftpboot/xenpolicy-4.8.0-rc
+sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-r8a7795-salvator-x-dom0.dtb /tftpboot/r8a7795-salvator-x-dom0.dtb
+sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xen-salvator-x-xen-dom0.uImage  /tftpboot/xen-uImage
+
 
