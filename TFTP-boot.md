@@ -1,12 +1,12 @@
 To use TFTP boot feature for R-Car Gen3 based boards you have to setup both Host and Device sides. 
 
-# 1. Set up TFTP on Host side.
+## 1. Set up TFTP on Host side.
 
-Set up the static IP.
+### 1.1 Set up static IP.
 It is up to you what way you prefer to use for setting static IP on your Host machine.
-One of the possible ways is to modify /etc/network/interfaces file.
+One of the possible ways is to modify _/etc/network/interfaces_ file.
 
-Open your /etc/network/interfaces file for editing and put next lines to it.
+Open your _/etc/network/interfaces_ file for editing and put next lines to it.
 
     auto <interface>
     iface <interface> inet static
@@ -25,15 +25,15 @@ The next action might be needed for setting up interface.
 
     sudo ifup <interface>
 
-Use ifconfig to confirm your new settings.
+Use _ifconfig_ to confirm your new settings.
 
-1.2. Setting up TFTP Server.
+### 1.2 Set up TFTP server.
 
 Install following packages.
 
     sudo apt-get install xinetd tftpd tftp
 
-Create /etc/xinetd.d/tftp file and put this entry to it.
+Create _/etc/xinetd.d/tftp_ file and put this entry to it.
 
     service tftp
     {
@@ -47,13 +47,13 @@ Create /etc/xinetd.d/tftp file and put this entry to it.
     disable         = no
     }
 
-Create a folder /tftpboot. The folder name should match whatever you gave in server_args.
+Create a folder _/tftpboot_. The folder name should match whatever you gave in _server_args_.
 
     sudo mkdir /tftpboot
     sudo chmod -R 777 /tftpboot
     sudo chown -R nobody /tftpboot
 
-Restart the xinetd service.
+Restart the _xinetd_ service.
 
     sudo service xinetd restart
 
@@ -64,10 +64,8 @@ For usability create symbolic links to images that are needed to boot board.
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-r8a7795-salvator-x-dom0.dtb /tftpboot/r8a7795-salvator-x-dom0.dtb
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xen-salvator-x-xen-dom0.uImage  /tftpboot/xen-uImage
 
-2. Set up TFTP on Device side.
-On Device side the actions are pretty simple.
-
-2.1 Just set proper environment by adding next lines commands from the U-Boot command line. The serverip should match whatever you set on Host side.
+## 2. Set up TFTP on Device side.
+On Device side the actions are pretty simple. Just set proper environment by adding next lines commands from the U-Boot command line. The _serverip_ should match whatever you set on Host side.
 
     setenv ipaddr 192.168.1.21
     setenv serverip 192.168.1.20
@@ -79,6 +77,6 @@ On Device side the actions are pretty simple.
     setenv bootcmd_xen_tftp 'run xen_load_tftp; run dtb_load_tftp; run kernel_load_tftp; run xenpolicy_load_tftp; bootm 0x48080000 - 0x48000000'
     saveenv
 
-2.2 Use printenv to confirm your new settings.
+Use _printenv_ to confirm your new settings.
 
 
