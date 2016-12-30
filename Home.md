@@ -90,7 +90,7 @@ Put dom0 binaries on the partition /dev/sdX1 with ext4 fs:
     sudo cp $BINARIES/xen-salvator-x-xen-dom0.uImage $SDCARD/boot/xen-uImage
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
 
-Put demo UI applications to $SDCARD/home/root/.
+Put demo UI applications from evid.tbz2 to $SDCARD/home/root/.
 
 Put weston.ini to $SDCARD/etc/xdg/weston/.
 
