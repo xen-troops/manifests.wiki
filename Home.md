@@ -145,5 +145,10 @@ Setup u-boot environment to boot xen:
 
 Insert sdcard to SD0 slot, reboot the board.
 
-Run UI applications.
-If weston 
+If weston did not start, start it manually: 
+
+    systemctl stop weston
+    systemctl start weston
+    
+Run UI applications:
+
