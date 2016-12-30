@@ -91,7 +91,7 @@ Put dom0 binaries on the partition /dev/sdX1 with ext4 fs:
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
 
 Put demo UI applications to $SDCARD/home/root/.
-Put weston.ini to $SDCARD/
+Put weston.ini to $SDCARD/etc/xdg/weston/.
 Put fusion-start.sh to $SDCARD/home/root/.
 Put domU configuration file fusion.cfg to $SDCARD/xen/fusion.cfg.
 Put (with renaming) domU kernel image to $SDCARD/xen/image_fusion.img.
@@ -137,7 +137,7 @@ Setup u-boot environment to boot xen:
     setenv dtb_load 'ext2load mmc 0:1 0x48000000 /boot/r8a7795-salvator-x-dom0.dtb'
     setenv kernel_load 'ext2load mmc 0:1 0x7a000000 /boot/Image'
     setenv xenpolicy_load 'ext2load mmc 0:1 0x7c000000 /boot/xenpolicy-4.8.0'
-    **setenv bootargs**
+    setenv bootargs
     saveenv
 
 **IMPORTANT** Make sure that environment variable _bootargs_ is absent among other environment variables in U-Boot.
