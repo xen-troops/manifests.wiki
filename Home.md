@@ -105,6 +105,10 @@ Put domU rootfs on the partition /dev/sdX2 with ext4 fs:
     export SDCARD2=/media/<user>/<UUID-/dev/sdX2>
     sudo tar -xf <domu rootfs tar> -C $SDCARD2
 
+Unpack installation.tar.gz to domU rootfs:
+
+    sudo tar -xf installation.tar.gz -C $SDCARD2/home/root
+
 Update your bootloaders:
 
 1. Disconnect a Salvator-X board from power supply
@@ -149,10 +153,19 @@ Setup u-boot environment to boot xen:
 
 Insert sdcard to SD0 slot, reboot the board.
 
-If weston did not start, start it manually: 
+If weston did not start (you see some text on displays, but black screens is weston started well with ivi shell), start it manually: 
 
     systemctl stop weston
     systemctl start weston
     
 Run UI applications:
 
+    ./start_ic.sh
+    ./start_openivi.sh
+
+Run fusion domain:
+
+    ./fusion-start.sh
+
+Enjoy.
+    
