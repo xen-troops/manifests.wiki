@@ -33,7 +33,7 @@ Download evaluation version of proprietary graphics and multimedia drivers from 
     mkdir $WORK/proprietary
     #unzip archives above to $WORK/proprietary
 
-Populate meta-renesas with proprietary software packages. (OPTIONAL)
+Populate meta-renesas with proprietary software packages.
 
     export PKGS_DIR=$WORK/proprietary
     cd $WORK/meta-renesas
@@ -48,8 +48,6 @@ Setup build environment:
 
 Build the stuff:
 
-    bitbake core-image-minimal
-    OR
     mv conf/local-wayland.conf conf/local.conf
     bitbake core-image-weston
 
