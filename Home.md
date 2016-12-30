@@ -53,17 +53,53 @@ Build the stuff:
     mv conf/local-wayland.conf conf/local.conf
     bitbake core-image-weston
 
-Put binaries on your sdcard with one linux partition with ext4 fs:
+
+Prepare your sdcard to host two domains:
+
+Insert your sdcard with cardreader, assuming the device is /dev/sdb. 
+Create two partitions:
+
+    sudo fdisk /dev/sdb
+    o #create a new empty DOS partition table
+    n #add a new partition
+    p #primary
+    1 #partition number
+    #press enter for the default first sector
+    +2G #2GB partition
+    n #add a new partition
+    p #primary
+    2 #partition number
+    #press enter for the default first sector
+    #press enter for the default last sector
+    a #toggle a bootable flag
+    1 #Partition number
+    w #write table to disk and exit
+
+Format partitions as ext4:
+
+    sudo mkfs.ext4 /dev/sdb1
+    sudo mkfs.ext4 /dev/sdb2
+
+Mount partitions (manually or reinsert the card).
+
+Put dom0 binaries on the partition /dev/sdX1 with ext4 fs:
 
     export BINARIES=$WORK/build/tmp/deploy/images/salvator-x-xen-dom0
-    export SDCARD=/media/<user>/<UUID>
+    export SDCARD=/media/<user>/<UUID-/dev/sdX1> 
     export ROOTFS_PKG=core-image-weston-salvator-x-xen-dom0.tar.bz2
-    OR
-    export ROOTFS_PKG=core-image-minimal-salvator-x-xen-dom0.tar.bz2
 
     sudo tar -xf $BINARIES/$ROOTFS_PKG -C $SDCARD
     sudo cp $BINARIES/xen-salvator-x-xen-dom0.uImage $SDCARD/boot/xen-uImage
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
+
+Put demo UI applications to $SDCARD/home/root
+
+
+Put domU rootfs on the partition /dev/sdX2 with ext4 fs:
+    export SDCARD2=/media/<user>/<UUID-/dev/sdX2>
+    sudo tar -xf <domu rootfs tar> -C $SDCARD2
+
+   
 
 Update your bootloaders:
 
@@ -92,6 +128,10 @@ Update your bootloaders:
 7. Power off the board.
 8. Set boot mode and flash to “HyperFlash 80 MHz” as described in the document “Salvator_MiniMonitor_Manual_Rev0.03_e.pdf” section 3.1.
 9. Power on the board.
+
+
+
+    
 
 P.S. Make sure that environment variable _bootargs_ is absent among other environment variables in U-Boot.
 If present, delete it!
