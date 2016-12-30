@@ -90,14 +90,15 @@ Put dom0 binaries on the partition /dev/sdX1 with ext4 fs:
     sudo cp $BINARIES/xen-salvator-x-xen-dom0.uImage $SDCARD/boot/xen-uImage
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
 
-Put demo UI applications to $SDCARD/home/root
-
+Put demo UI applications to $SDCARD/home/root/.
+Put fusion-start.sh to $SDCARD/home/root/.
+Put domU configuration file to $SDCARD/xen/fusion.cfg.
+Put (with renaming) domU kernel image to $SDCARD/xen/image_fusion.img.
 
 Put domU rootfs on the partition /dev/sdX2 with ext4 fs:
+
     export SDCARD2=/media/<user>/<UUID-/dev/sdX2>
     sudo tar -xf <domu rootfs tar> -C $SDCARD2
-
-   
 
 Update your bootloaders:
 
