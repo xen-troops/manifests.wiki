@@ -91,8 +91,9 @@ Put dom0 binaries on the partition /dev/sdX1 with ext4 fs:
     sudo cp $BINARIES/Image-r8a7795-salvator-x-dom0.dtb $SDCARD/boot/r8a7795-salvator-x-dom0.dtb
 
 Put demo UI applications to $SDCARD/home/root/.
+Put weston.ini to $SDCARD/
 Put fusion-start.sh to $SDCARD/home/root/.
-Put domU configuration file to $SDCARD/xen/fusion.cfg.
+Put domU configuration file fusion.cfg to $SDCARD/xen/fusion.cfg.
 Put (with renaming) domU kernel image to $SDCARD/xen/image_fusion.img.
 
 Put domU rootfs on the partition /dev/sdX2 with ext4 fs:
@@ -128,9 +129,15 @@ Update your bootloaders:
 8. Set boot mode and flash to “HyperFlash 80 MHz” as described in the document “Salvator_MiniMonitor_Manual_Rev0.03_e.pdf” section 3.1.
 9. Power on the board.
 
-
-
-    
+Setup u-boot environment to boot xen:
+    setenv bootcmd 'run bootcmd_xen'
+    setenv bootcmd_xen 'run xen_load; run dtb_load; run kernel_load; run xenpolicy_load; bootm 0x48080000 - 0x48000000'
+    setenv xen_load 'ext2load mmc 0:1 0x48080000 /boot/xen-uImage'
+    setenv dtb_load 'ext2load mmc 0:1 0x48000000 /boot/r8a7795-salvator-x-dom0.dtb'
+    setenv kernel_load 'ext2load mmc 0:1 0x7a000000 /boot/Image'
+    setenv xenpolicy_load 'ext2load mmc 0:1 0x7c000000 /boot/xenpolicy-4.8.0'
+    setenv bootargs
+    saveenv
 
 P.S. Make sure that environment variable _bootargs_ is absent among other environment variables in U-Boot.
 If present, delete it!
@@ -138,4 +145,7 @@ If present, delete it!
     setenv bootargs
     saveenv 
 
+Insert sdcard to SD0 slot, reboot the board.
 
+Run UI applications.
+If weston 
