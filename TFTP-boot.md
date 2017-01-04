@@ -60,7 +60,7 @@ Restart the _xinetd_ service.
 For usability create symbolic links to images that are needed to boot board.
 
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-salvator-x-xen-dom0.bin /tftpboot/Image
-    sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xenpolicy-salvator-x-xen-dom0 /tftpboot/xenpolicy-4.8.0-rc
+    sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xenpolicy-salvator-x-xen-dom0 /tftpboot/xenpolicy-4.8.0
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/Image-r8a7795-salvator-x-dom0.dtb /tftpboot/r8a7795-salvator-x-dom0.dtb
     sudo ln -s /PATH_TO_YOCTO/build/tmp/deploy/images/salvator-x-xen-dom0/xen-salvator-x-xen-dom0.uImage  /tftpboot/xen-uImage
 
@@ -71,7 +71,7 @@ On Device side the actions are pretty simple. Just set proper environment by add
     setenv serverip 192.168.1.20
     setenv bootcmd run bootcmd_xen_tftp
     setenv xen_load_tftp tftp 0x48080000 xen-uImage
-    setenv xenpolicy_load_tftp tftp 0x7c000000 xenpolicy-4.8.0-rc
+    setenv xenpolicy_load_tftp tftp 0x7c000000 xenpolicy-4.8.0
     setenv kernel_load_tftp tftp 0x7a000000 Image
     setenv dtb_load_tftp tftp 0x48000000 r8a7795-salvator-x-dom0.dtb
     setenv bootcmd_xen_tftp 'run xen_load_tftp; run dtb_load_tftp; run kernel_load_tftp; run xenpolicy_load_tftp; bootm 0x48080000 - 0x48000000'
