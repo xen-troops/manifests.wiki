@@ -75,6 +75,7 @@ On Device side the actions are pretty simple. Just set proper environment by add
     setenv kernel_load_tftp tftp 0x7a000000 Image
     setenv dtb_load_tftp tftp 0x48000000 r8a7795-salvator-x-dom0.dtb
     setenv bootcmd_xen_tftp 'run xen_load_tftp; run dtb_load_tftp; run kernel_load_tftp; run xenpolicy_load_tftp; bootm 0x48080000 - 0x48000000'
+    setenv bootargs
     saveenv
 
 Use _printenv_ to confirm your new settings.
