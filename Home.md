@@ -5,7 +5,7 @@ You could download and build the stuff with steps as below(adjusted version of h
 
 Setup your Ubuntu:
 
-    sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm python-crypto
+    sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm python-crypto repo
 
 Download yocto layers:
 
