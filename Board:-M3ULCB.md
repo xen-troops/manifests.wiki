@@ -1,0 +1,1 @@
+By default U-Boot is w/o networking: to enable "setenv ethact=ravb"
