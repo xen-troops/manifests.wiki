@@ -83,7 +83,7 @@ Mount partitions (manually or reinsert the card).
 Put dom0 binaries on the partition /dev/sdX1 with ext4 fs:
 
     export BINARIES=$WORK/build/tmp/deploy/images/salvator-x-xen-dom0
-    export SDCARD=/media/<user>/<UUID-/dev/sdX1> 
+    export SDCARD=/media/<user>/<UUID> 
     export ROOTFS_PKG=core-image-weston-salvator-x-xen-dom0.tar.bz2
 
     sudo tar -xf $BINARIES/$ROOTFS_PKG -C $SDCARD
