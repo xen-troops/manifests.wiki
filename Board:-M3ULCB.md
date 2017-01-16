@@ -4,10 +4,10 @@ http://ports.ubuntu.com/ubuntu-ports/dists/xenial-updates/main/installer-arm64/c
 https://help.ubuntu.com/community/Xen
 
 Dom0 bridge:
-#!/bin/sh
+`#!/bin/sh`
 
-brctl addbr xenbr0
-brctl stp xenbr0 off
-brctl setfd xenbr0 0
-brctl addif xenbr0 eth0
-dhclient xenbr0
+`brctl addbr xenbr0`
+`brctl stp xenbr0 off`
+`brctl setfd xenbr0 0`
+`brctl addif xenbr0 eth0`
+`dhclient xenbr0`
