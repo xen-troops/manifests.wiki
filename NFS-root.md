@@ -26,7 +26,7 @@ And share it over NFS:
 
 Edit `/etc/exports`. You need to add following line:
 
-    /srv/rcar-root 192.168.0.2(rw,sync,no_root_squash,no_subtree_check,insecure,nohide) localhost(rw,sync,no_subtree_check)
+    /srv/rcar-root 192.168.0.2/16(rw,sync,no_root_squash,no_subtree_check,insecure,nohide) localhost(rw,sync,no_subtree_check)
 `localhost` entry is needed if you want to check that share is working.
 
 Update exports:
