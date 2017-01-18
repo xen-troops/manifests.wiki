@@ -86,13 +86,13 @@ and follow installer's instructions.
 ## 2.4. After install steps
 
 ### 2.4.1. Modify domu.cfg:
-- comment out
+comment out
 
     kernel = "/var/lib/xen/images/ubuntu-netboot/17.04/linux"
     ramdisk = "/var/lib/xen/images/ubuntu-netboot/17.04/initrd.gz"
     extra = "console=hvc0"
 
-- uncomment and point to the kernel of your choice
+uncomment and point to the kernel of your choice
 
     kernel = "/home/root/nfs/rcar/m3-domu/build/kernel/arch/arm64/boot/Image"
     extra = "root=/dev/xvda2 console=hvc0"
