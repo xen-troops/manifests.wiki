@@ -1,3 +1,5 @@
+# 1. Host (Ubuntu) configuration
+
 Install DHCP server:
 
     sudo apt-get install isc-dhcp-server
@@ -38,20 +40,6 @@ Configure NAT:
     /sbin/iptables -P FORWARD ACCEPT
     /sbin/iptables --table nat -A POSTROUTING -o eno1 -j MASQUERADE
 
-To setup bridge and get IP on the target (Dom0):
-
-    vi bridge.sh 
-
-    #!/bin/sh
-
-    brctl addbr xenbr0
-    brctl stp xenbr0 off
-    brctl setfd xenbr0 0
-    brctl addif xenbr0 eth0
-    ifconfig eth0 up
-    ifconfig xenbr0 up
-    dhclient xenbr0
-
 Configure NetworkManager:
 
     IP: 192.168.1.1
@@ -68,3 +56,22 @@ Configure IP forwarding:
 Enable forwarding changes:
 
     sudo sysctl -p /etc/sysctl.conf
+
+# 2. Dom0 configuration
+To setup bridge and get IP on the target (Dom0):
+
+Create a script if you like:
+
+    vi bridge.sh 
+
+And put into the following code:
+
+    #!/bin/sh
+
+    brctl addbr xenbr0
+    brctl stp xenbr0 off
+    brctl setfd xenbr0 0
+    brctl addif xenbr0 eth0
+    ifconfig eth0 up
+    ifconfig xenbr0 up
+    dhclient xenbr0
