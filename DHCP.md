@@ -1,5 +1,13 @@
 # 1. Host (Ubuntu) configuration
 
+Configure NetworkManager:
+
+    IP: 192.168.1.1
+    Bcast: 192.168.1.255
+    Mask: 255.255.255.0
+    Gateway: 192.168.1.0
+    DNS: 10.17.0.4
+
 Install DHCP server:
 
     sudo apt-get install isc-dhcp-server
@@ -33,23 +41,24 @@ And set it to something like:
             fixed-address 192.168.1.21;
     }
 
-Configure NAT:
+Configure NAT to be set up permanently:
+
+Edit:
 
     sudo vi /etc/rc.local
+
+and paste:
 
     /sbin/iptables -P FORWARD ACCEPT
     /sbin/iptables --table nat -A POSTROUTING -o eno1 -j MASQUERADE
 
-Configure NetworkManager:
-
-    IP: 192.168.1.1
-    Bcast: 192.168.1.255
-    Mask: 255.255.255.0
-    DNS: 10.17.0.4
-
 Configure IP forwarding:
 
+Edit:
+
     sudo vi /etc/sysctl.conf and add the following line:
+
+and uncomment/paste:
 
     net.ipv4.ip_forward = 1
 
