@@ -56,7 +56,7 @@ Configure IP forwarding:
 
 Edit:
 
-    sudo vi /etc/sysctl.conf and add the following line:
+    sudo vi /etc/sysctl.conf
 
 and uncomment/paste:
 
