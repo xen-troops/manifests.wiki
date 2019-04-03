@@ -49,8 +49,14 @@ Edit:
 
 and paste:
 
+    #!/bin/sh -e
+
     /sbin/iptables -P FORWARD ACCEPT
     /sbin/iptables --table nat -A POSTROUTING -o eno1 -j MASQUERADE
+
+Make file executable
+
+    sudo chmod +x /etc/rc.local
 
 Configure IP forwarding:
 
